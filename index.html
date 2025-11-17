@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>متجر حضرموت</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#0f172a;          /* خلفية داكنة أنيقة */
+      --card:#111827;        /* بطاقات أغمق قليلاً */
+      --text:#e5e7eb;        /* نص فاتح */
+      --muted:#a5b4fc;       /* بنفسجي لطيف للتفاصيل */
+      --accent:#22d3ee;      /* سماوي مبهج للأزرار والتمييز */
+      --accent-2:#f59e0b;    /* ذهبي خفيف للعناوين */
+      --good:#34d399;        /* أخضر للمزايا */
+    }
+    * { box-sizing: border-box; }
+    body{
+      margin:0;
+      font-family: "Cairo", system-ui, sans-serif;
+      background: radial-gradient(1200px 800px at 80% -10%, #1f2a44 0%, var(--bg) 60%);
+      color: var(--text);
+      line-height: 1.8;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    header{
+      padding: 28px 20px;
+      background: linear-gradient(90deg, #0b132b 0%, #1c2541 35%, #3a506b 100%);
+      border-bottom: 1px solid #243b53;
+      position: sticky; top:0; z-index: 10;
+    }
+    .container{ max-width: 1100px; margin: 0 auto; padding: 24px; }
+
+    .brand{
+      display:flex; align-items:center; gap:14px;
+      color:#fff;
+    }
+    .logo{
+      width:42px; height:42px; border-radius:12px;
+      background: conic-gradient(from 180deg, var(--accent), var(--muted), var(--accent-2), var(--accent));
+      box-shadow: 0 6px 18px rgba(34,211,238,.35);
+    }
+    .brand h1{ margin:0; font-size: 22px; letter-spacing: .5px; }
+
+    .hero{
+      margin-top: 18px;
+      padding: 26px;
+      background: linear-gradient(180deg, rgba(34,211,238,.08), rgba(165,180,252,.06));
+      border: 1px solid rgba(165,180,252,.25);
+      border-radius: 16px;
+    }
+    .hero h2{
+      margin:0 0 8px;
+      color: var(--accent-2);
+      font-size: 24px;
+    }
+    .hero p{ margin:0; color:#cbd5e1; }
+
+    .grid{
+      display: grid;
+      grid-template-columns: repeat( auto-fit, minmax(260px, 1fr) );
+      gap: 18px;
+      margin-top: 22px;
+    }
+    .card{
+      background: linear-gradient(180deg, rgba(17,24,39,.95), rgba(17,24,39,.85));
+      border: 1px solid rgba(165,180,252,.25);
+      border-radius: 14px;
+      padding: 18px;
+      box-shadow: 0 10px 22px rgba(0,0,0,.25);
+    }
+    .card h3{
+      margin-top:0;
+      font-size: 18px;
+      color: var(--muted);
+    }
+    .price{
+      display:inline-block;
+      margin: 6px 0 10px;
+      padding: 6px 10px;
+      border-radius: 10px;
+      background: rgba(34,211,238,.12);
+      color: var(--accent);
+      font-weight: 700;
+    }
+    ul, ol{ margin: 10px 0 0 0; padding-inline-start: 18px; }
+    li{ margin: 6px 0; }
+    .features li::marker{ color: var(--good); }
+    .steps{
+      background: rgba(165,180,252,.08);
+      border: 1px dashed rgba(165,180,252,.35);
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin-top: 18px;
+    }
+    .steps ol{ counter-reset: step; }
+    .steps li{
+      background: rgba(34,211,238,.06);
+      border: 1px solid rgba(34,211,238,.25);
+      border-radius: 10px;
+      padding: 10px 12px;
+    }
+    .steps li::marker{
+      color: var(--accent-2);
+      font-weight: 700;
+    }
+    .badge{
+      display:inline-block;
+      font-size: 12px;
+      color:#fff;
+      background: linear-gradient(90deg, var(--accent-2), var(--accent));
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-inline-start: 8px;
+    }
+    footer{
+      margin-top: 34px;
+      padding: 18px 0 32px;
+      color:#94a3b8;
+      border-top: 1px solid rgba(148,163,184,.2);
+    }
+    .cats{
+      display:flex; flex-wrap:wrap; gap: 10px; margin-top: 6px;
+      list-style: none; padding: 0;
+    }
+    .cats li{
+      background: rgba(245,158,11,.12);
+      color: var(--accent-2);
+      border: 1px solid rgba(245,158,11,.35);
+      padding: 8px 12px;
+      border-radius: 12px;
+    }
+    .cta{
+      margin-top: 14px;
+      display:flex; gap:10px; flex-wrap:wrap;
+    }
+    .btn{
+      background: linear-gradient(180deg, var(--accent), #0ea5b7);
+      color:#082f49; font-weight:700;
+      border:none; border-radius:12px;
+      padding: 10px 14px; cursor:pointer;
+      box-shadow: 0 10px 16px rgba(34,211,238,.25);
+    }
+    .btn.secondary{
+      background: linear-gradient(180deg, #a78bfa, #7c66f0);
+      color:#1e1b4b;
+      box-shadow: 0 10px 16px rgba(167,139,250,.25);
+    }
+    .note{
+      font-size: 13px; color:#cbd5e1; margin-top:6px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container brand">
+      <div class="logo" aria-hidden="true"></div>
+      <h1>متجر حضرموت</h1>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <h2>منتجات مختارة بألوان أنيقة</h2>
+      <p>استخدمنا القوائم المرتبة وغير المرتبة لعرض التفاصيل والخطوات بسهولة.</p>
+    </section>
+
+    <!-- قائمة فئات غير مرتبة (Unordered) -->
+    <section class="card">
+      <h3>الفئات المتاحة <span class="badge">قائمة غير مرتبة</span></h3>
+      <ul class="cats">
+        <li>إلكترونيات</li>
+        <li>ملابس</li>
+        <li>إكسسوارات</li>
+        <li>منزل ومطبخ</li>
+        <li>عناية شخصية</li>
+      </ul>
+      <p class="note">اختر فئة للاستكشاف؛ كل بطاقة أدناه تعرض مزايا المنتج بقائمة نقطية.</p>
+    </section>
+
+    <!-- بطاقات المنتجات -->
+    <section class="grid">
+      <article class="card">
+        <h3>سماعات بلوتوث Pro</h3>
+        <span class="price">السعر: 19,900 ريال</span>
+        <ul class="features">
+          <li>عزل ضوضاء ذكي</li>
+          <li>بطارية حتى 24 ساعة</li>
+          <li>شحن سريع USB‑C</li>
+          <li>ضمان سنة</li>
+        </ul>
+        <div class="cta">
+          <button class="btn">أضف للسلة</button>
+          <button class="btn secondary">تفاصيل أكثر</button>
+        </div>
+      </article>
+
+      <article class="card">
+        <h3>ساعة رياضية S</h3>
+        <span class="price">السعر: 29,500 ريال</span>
+        <ul class="features">
+          <li>مراقبة نبض القلب</li>
+          <li>تتبع النوم والخطوات</li>
+          <li>مقاومة للماء 5ATM</li>
+          <li>شاشة AMOLED</li>
+        </ul>
+        <div class="cta">
+          <button class="btn">أضف للسلة</button>
+          <button class="btn secondary">تفاصيل أكثر</button>
+        </div>
+      </article>
+
+      <article class="card">
+        <h3>خلاط مطبخ Turbo</h3>
+        <span class="price">السعر: 12,300 ريال</span>
+        <ul class="features">
+          <li>محرك قوي 1200 واط</li>
+          <li>أكواب متعددة الأحجام</li>
+          <li>تنظيف سريع</li>
+          <li>تصميم مضاد للانزلاق</li>
+        </ul>
+        <div class="cta">
+          <button class="btn">أضف للسلة</button>
+          <button class="btn secondary">تفاصيل أكثر</button>
+        </div>
+      </article>
+    </section>
+
+    <!-- قائمة خطوات مرتبة (Ordered) -->
+    <section class="card steps">
+      <h3>خطوات الشراء <span class="badge">قائمة مرتبة</span></h3>
+      <ol>
+        <li>اختر الفئة ثم المنتج المناسب لك.</li>
+        <li>اضغط "أضف للسلة" لمتابعة الطلب.</li>
+        <li>أدخل معلومات التوصيل والدفع بأمان.</li>
+        <li>أكد الطلب وتابع حالة الشحن.</li>
+      </ol>
+    </section>
+  </main>
+
+  <footer class="container">
+    <p>© 2025 متجر حضرموت - عمرو طه</p>
+  </footer>
+</body>
+</html>
